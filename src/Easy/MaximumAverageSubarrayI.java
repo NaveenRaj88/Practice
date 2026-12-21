@@ -11,18 +11,20 @@ public class MaximumAverageSubarrayI {
     }
 
     public static double findMaxAverage(int[] nums, int k) {
-        double maxAverage = Double.NEGATIVE_INFINITY;
         int maxSum =  Integer.MIN_VALUE;
+        int currentSum = 0;
         for (int start = 0, i = 0; i < nums.length; i++) {
-            if (i-start+1 > k){
-                currentWindowSum -= nums[start];
-                start = start +1;
+            if (i-start+1 <= k){
+                currentSum = currentSum + nums[i];
+            }else{
+                currentSum -= currentSum - nums[start];
+                start++;
+                currentSum = currentSum + nums[i];
             }
-            currentWindowSum += nums[i];
-            if(i-start+1 ==k) {
-                maxAverage = Math.max(maxAverage, (double) currentWindowSum / (i - start + 1));
+            if(i-start+1 == k) {
+                maxSum = Math.max(currentSum, maxSum);
             }
         }
-        return maxAverage;
+        return maxSum/k;
     }
 }
