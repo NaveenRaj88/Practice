@@ -4,17 +4,27 @@ import java.util.Arrays;
 
 public class SquaresofaSortedArray {
 
-    public static void main(String[] args) {
-        SquaresofaSortedArray s = new SquaresofaSortedArray();
-
+    static void main() {
+        int[] nums = new int[] {-4,-1,0,3,10};
+        System.out.println(Arrays.toString(sortedSquares(nums)));
     }
 
-    public int[] sortedSquares(int[] nums) {
-
-        int maxProfit =0;
-        for(int start =0, end = 1; end < nums.length; end++ ){
-
+    public static int[] sortedSquares(int[] nums) {
+        int[] result = new int[nums.length];
+        int start =0;
+        int i= nums.length-1;
+        int pointer = nums.length -1;
+        while(start <= i){
+            if(Math.abs(nums[start]) >= Math.abs(nums[i])){
+                result[pointer] = nums[start] * nums[start];
+                start++;
+            }else{
+                result[pointer] = nums[i] * nums[i];
+                i--;
+            }
+                pointer--;
         }
-        return Arrays.stream(nums).mapToDouble(x-> (int) Math.pow(x, 2)).sorted().mapToInt(x-> (int) x).toArray();
+
+        return result;
     }
 }
