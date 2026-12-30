@@ -13,25 +13,27 @@ public class ValidAnagram {
 
     public static boolean isAnagram(String s, String t) {
 
-        if(s == null || t== null || s.length() != t.length()){
+        if (s == null || t == null || s.length() != t.length()) {
             return false;
         }
-        s = s.toLowerCase();
-        t = t.toLowerCase();
-        boolean validAnagram = true;
-        Map<Character, Integer> indexMap = new HashMap<>();
-        for(int i=0; i < s.length(); i++){
-            indexMap.merge(s.charAt(i), 1, Integer::sum);
+        Map<Character, Integer> sMap = new HashMap<>();
+        for(char c: s.toCharArray()){
+            sMap.merge(c, 1, Integer::sum);
         }
-        for( int i=0; i<t.length(); i++){
-            int recurrence = indexMap.getOrDefault(t.charAt(i), 0);
-            if(recurrence <= 0){
-                validAnagram = false;
+        boolean isanagram = true;
+        for(char c: t.toCharArray()){
+            if(!sMap.containsKey(c)){
+                isanagram =false;
                 break;
             }
-            indexMap.put(t.charAt(i), indexMap.get(t.charAt(i))-1);
+            if(sMap.get(c) == 1){
+                sMap.remove(c);
+            }else{
+                sMap.put(c, sMap.get(c)-1);
+            }
+
         }
-        return validAnagram;
+        return isanagram;
     }
 
 }
